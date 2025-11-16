@@ -1,0 +1,11 @@
+# exclude data
+openeb-docker/data/
+
+# common venv names
+venv/
+.venv/
+env/
+.env/
+
+# editor configs
+.helix/
