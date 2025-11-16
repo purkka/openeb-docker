@@ -36,7 +36,7 @@ RUN mkdir build && cd build && \
 
 RUN echo "source /opt/openeb/build/utils/scripts/setup_env.sh" >> /etc/profile.d/openeb.sh
 
-RUN ${VENV_DIR}/bin/python -m pip install "numba==0.56.3" "profilehooks==1.12.0" "pytorch_lightning==1.8.6" "tqdm==4.63.0" "kornia==0.6.8"
+RUN ${VENV_DIR}/bin/python -m pip install "numba==0.56.3" "profilehooks==1.12.0" "pytorch_lightning==1.8.6" "tqdm==4.63.0" "kornia==0.6.8" "h5py==3.15.1"
 
 WORKDIR /workspace
 
