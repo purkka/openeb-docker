@@ -12,21 +12,9 @@ RUN apt update \
   && apt -y install --no-install-recommends pybind11-dev \
   && rm -rf /var/lib/apt/lists/*
 
+# additional GUI/X11 libraries required by OpenEB/OpenCV
 RUN apt update \
-  && apt install -y --no-install-recommends \
-  libx11-xcb1 \
-  libxcb-icccm4 \
-  libxcb-image0 \
-  libxcb-keysyms1 \
-  libxcb-randr0 \
-  libxcb-render-util0 \
-  libxcb-xinerama0 \
-  libxkbcommon-x11-0 \
-  libglu1-mesa \
-  libxrender1 \
-  libxext6 \
-  libsm6 \
-  libxi6 \
+  && apt -y install --no-install-recommends libx11-xcb1 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xinerama0 libxkbcommon-x11-0 libglu1-mesa libxrender1 libxext6 libsm6 libxi6 \
   && rm -rf /var/lib/apt/lists/*
 
 ENV VENV_DIR=/opt/venv
@@ -37,25 +25,24 @@ RUN pip install --upgrade pip
 RUN pip install uv
 
 ARG OPENB=/opt/openeb
-ARG OPENEB_BRANCH="5.1.1"
-RUN git clone --depth 1 --branch ${OPENEB_BRANCH} https://github.com/prophesee-ai/openeb.git ${OPENB}
+ARG OPENEB_VERSION="4.6.2"
+RUN git clone --depth 1 --branch ${OPENEB_VERSION} https://github.com/prophesee-ai/openeb.git ${OPENB}
 
 WORKDIR ${OPENB}
 RUN mkdir build && cd build && \
-  cmake .. -DCMAKE_BUILD_TYPE=Release -DPYTHON3_EXECUTABLE=${VENV_DIR}/bin/python && \
+  cmake .. -DCMAKE_BUILD_TYPE=Release -DPYTHON3_EXECUTABLE=${VENV_DIR}/bin/python -DBUILD_TESTING=OFF && \
   cmake --build . -- -j$(nproc) && \
   cmake --build . --target install
 
-RUN echo "source /opt/openeb/utils/scripts/setup_env.sh" >> /etc/profile.d/openeb.sh
+RUN echo "source /opt/openeb/build/utils/scripts/setup_env.sh" >> /etc/profile.d/openeb.sh
 
-RUN ${VENV_DIR}/bin/python -m pip install -r utils/python/requirements_openeb.txt
+RUN ${VENV_DIR}/bin/python -m pip install "numba==0.56.3" "profilehooks==1.12.0" "pytorch_lightning==1.8.6" "tqdm==4.63.0" "kornia==0.6.8"
 
 WORKDIR /workspace
 
 ENV QT_QPA_PLATFORM=wayland
 ENV OPENCV_VIDEOIO_PRIORITY_MSMF=0
 
-# x-forwarding
 ENV DISPLAY=:0
 
 CMD ["bash"]
