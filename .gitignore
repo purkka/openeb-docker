@@ -1,5 +1,5 @@
 # exclude data
-openeb-docker/data/
+python/data/
 
 # common venv names
 venv/

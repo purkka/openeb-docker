@@ -2,7 +2,6 @@
 name = "openeb-docker"
 version = "0.1.0"
 description = "Minimal viewer for raw event camera data using Metavision SDK."
-readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Erika Marttinen" }]
@@ -10,11 +9,14 @@ authors = [{ name = "Erika Marttinen" }]
 dependencies = ["numpy>=1.24", "opencv-python>=4.11.0.86"]
 
 [project.optional-dependencies]
-dev = ["pylsp-language-server", "pylsp-mypy", "ruff>=0.6", "types-setuptools"]
+dev = ["python-lsp-server", "pylsp-mypy", "ruff>=0.6", "types-setuptools"]
 
 [build-system]
 requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["."]
 
 [tool.uv]
 default-groups = []
