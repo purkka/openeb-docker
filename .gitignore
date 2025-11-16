@@ -1,5 +1,5 @@
-# exclude data
 python/data/
+python/uv.lock
 
 # common venv names
 venv/
